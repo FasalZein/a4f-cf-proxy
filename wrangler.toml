@@ -1,0 +1,33 @@
+name = "a4f-anthropic-proxy"
+main = "src/index.ts"
+compatibility_date = "2024-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Custom domain configuration
+# Make sure your domain is added to your Cloudflare account
+routes = [
+  { pattern = "api.creativusmedia.com/*", zone_name = "creativusmedia.com" }
+]
+
+[vars]
+# A4F API configuration
+A4F_BASE_URL = "https://api.a4f.co/v1"
+A4F_PROVIDER_PREFIX = "provider-7"
+
+# Rate limiting configuration (10 requests per minute for A4F)
+RATE_LIMIT_RPM = "10"
+RATE_LIMIT_ENABLED = "true"
+
+# For local development
+[dev]
+port = 4242
+local_protocol = "http"
+
+# Durable Objects for rate limiting state
+[[durable_objects.bindings]]
+name = "RATE_LIMITER"
+class_name = "RateLimiter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RateLimiter"]
